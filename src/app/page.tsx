@@ -1,101 +1,39 @@
+"use client";
+
 import Image from "next/image";
+import { ArrowRight, BriefcaseBusiness, CalendarRange, Check, CircleAlert, CircleCheck, Clapperboard, Clock, Flag, HandHeart, Handshake, Info, Lightbulb, Mail, MapPin, Megaphone, Menu, MessageCircle, Moon, Phone, ShieldCheck, Sun, Tags, Target, UsersRound, UserPlus, Waypoints, X } from "lucide-react";
+import { FormEvent, useEffect, useState } from "react";
+
+const navigation = ["Inicio", "Quiénes somos", "Servicios", "Ecosistema", "Visión", "Contacto"];
+const services = [["01", "Marketing digital", "Desarrollamos estrategias basadas en objetivos y datos para posicionar marcas, atraer nuevas audiencias y construir relaciones de valor."], ["02", "Generación de tráfico", "Creamos estrategias para atraer y dirigir audiencias de calidad mediante canales digitales, comunidades propias y alianzas estratégicas."], ["03", "Captación de usuarios", "Diseñamos acciones enfocadas en conectar proyectos y marcas con nuevos usuarios potenciales."], ["04", "Conversión", "Transformamos el interés de las audiencias en acciones y resultados mediante procesos medibles y eficientes."], ["05", "Tráfico privado", "[Definición por confirmar]"], ["06", "Colaboración con creadores", "Desarrollamos alianzas con influencers y creadores de contenido para conectar las campañas con audiencias relevantes."]];
+const values = [["Trabajo en equipo y colaboración", "Creemos que una persona puede avanzar rápido, pero un equipo sólido puede llegar más lejos. Promovemos la colaboración, el respeto y el apoyo mutuo."], ["Orientación a resultados", "Trabajamos con metas claras y medibles, procurando siempre la eficiencia, la responsabilidad y la mejora continua."], ["Creación de valor", "Buscamos que cada proyecto, solución y colaboración contribuya positivamente al crecimiento de nuestros socios y comunidades."], ["Orientación al cliente", "Comprendemos las necesidades de nuestros socios para ofrecer soluciones eficientes y de calidad que contribuyan al cumplimiento de sus objetivos."], ["Innovación continua", "Exploramos nuevas tecnologías, estrategias y oportunidades para optimizar constantemente nuestros procesos y servicios."], ["Visión a largo plazo", "Construimos resultados sostenibles mediante compromiso, disciplina, perseverancia y mejora continua."]];
+const serviceIcons = [Megaphone, Waypoints, UserPlus, CircleCheck, ShieldCheck, Clapperboard];
+const valueIcons = [UsersRound, Target, HandHeart, BriefcaseBusiness, Lightbulb, CalendarRange];
+const allyIcons = [BriefcaseBusiness, Handshake, Clapperboard, Tags];
+const href = (label: string) => `#${label.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replaceAll(" ", "-")}`;
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [dark, setDark] = useState<boolean | null>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { setDark(document.documentElement.dataset.theme === "dark"); }, []);
+  useEffect(() => { if (dark !== null) { document.documentElement.dataset.theme = dark ? "dark" : "light"; localStorage.setItem("mcm-theme", dark ? "dark" : "light"); } }, [dark]);
+  const disabled = (event: FormEvent<HTMLFormElement>) => event.preventDefault();
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+  return <main>
+    <a className="skip" href="#contenido">Ir al contenido</a>
+    <header className="header"><a href="#inicio" className="brand" aria-label="MCM Business Tech, inicio">MCM<span>Business Tech</span></a><nav className={open ? "nav nav-open" : "nav"} aria-label="Navegación principal">{navigation.map((item) => <a key={item} href={href(item)} onClick={() => setOpen(false)}>{item}</a>)}</nav><div className="header-tools"><button className="icon-button" type="button" onClick={() => setDark((value) => !value)} aria-label={dark ? "Activar tema claro" : "Activar tema oscuro"}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button><a className="header-cta" href="#contacto">Hablemos <ArrowRight size={16}/></a><button className="menu" type="button" onClick={() => setOpen(!open)} aria-label={open ? "Cerrar menú" : "Abrir menú"}>{open ? <X/> : <Menu/>}</button></div></header>
+
+    <section className="hero shell" id="inicio" aria-labelledby="hero-title"><div className="hero-copy"><p className="kicker">MCM BUSINESS TECH</p><h1 id="hero-title">Conectamos hoy con las audiencias del mañana</h1><p>Marketing digital, generación de tráfico y comunidades que transforman el alcance en crecimiento real.</p><div className="buttons"><a className="button primary" href="#quienes-somos">Conoce MCM <ArrowRight size={17}/></a><a className="button secondary" href="#aliados">Colabora con nosotros <ArrowRight size={17}/></a></div></div><div className="hero-visual"><aside className="route-panel" aria-label="Ruta de MCM"><p>RUTA MCM</p>{["Estrategia", "Canales", "Comunidades"].map((name, i) => <div className="route" key={name}><span>0{i + 1}</span><strong>{name}</strong><i aria-hidden="true"/></div>)}<div className="whatsapp-stat"><span>Alianza CazaOfertas · proyecto del ecosistema MCM</span><strong>Impacto actual de Alianza CazaOfertas: +10,000 usuarios en WhatsApp</strong></div></aside><figure className="hero-photo"><Image src="/images/mcm/hero-team.png" alt="Tres profesionales adultos colaborando en una sala de estrategia." width={1122} height={1402} sizes="(max-width: 680px) calc(100vw - 32px), 18vw" priority/></figure></div></section>
+
+    <div id="contenido">
+      <section className="section shell intro" id="quienes-somos"><div className="section-index">01 / QUIÉNES SOMOS</div><div className="wide-copy"><h2>Más que alcance, construimos conexiones de valor</h2><p>En MCM Business Tech desarrollamos soluciones de marketing digital y generación de tráfico orientadas al crecimiento de nuestros socios comerciales. Combinamos estrategia, tecnología, innovación y comunidades digitales para conectar marcas con nuevas audiencias y convertir oportunidades en resultados medibles y sostenibles. A través de proyectos como Alianza CazaOfertas y Alianza de Agentes, construimos un ecosistema que integra usuarios, agentes, creadores de contenido y socios comerciales.</p></div><article className="mission"><div><p className="kicker">NUESTRA MISIÓN</p><h3>El crecimiento de nuestros socios impulsa el nuestro</h3><p>Impulsar el crecimiento y éxito de nuestros socios comerciales mediante servicios profesionales, eficientes e innovadores de marketing digital y generación de tráfico.</p></div><figure className="mission-photo"><Image src="/images/mcm/mission-meeting.png" alt="Cuatro profesionales adultos en una reunión de planeación." width={1536} height={1024} sizes="(max-width: 680px) calc(100vw - 72px), 42vw"/><figcaption>Escena ilustrativa de trabajo colaborativo.</figcaption></figure></article></section>
+      <section className="section services" id="servicios"><div className="shell"><div className="section-head"><p className="section-index">02 / SERVICIOS</p><h2>Canales y capacidades para activar el crecimiento</h2></div><div className="service-grid">{services.map(([number, title, copy], index) => { const Icon = serviceIcons[index]; return <article key={number} className="service"><div className="service-top"><span>{number}</span><Icon className="section-icon" size={24} strokeWidth={1.75} aria-hidden="true"/></div><h3>{title}</h3><p>{copy}</p></article>; })}</div></div></section>
+      <section className="section shell ecosystem" id="ecosistema"><div className="section-head"><p className="section-index">03 / ECOSISTEMA</p><h2>Comunidades que generan movimiento</h2></div><p className="ecosystem-parent">MCM Business Tech es la empresa matriz. Alianza CazaOfertas y Alianza de Agentes son iniciativas dentro de su ecosistema.</p><div className="ecosystem-grid"><article className="ecosystem-card"><Tags className="section-icon" size={20} strokeWidth={1.75} aria-hidden="true"/><figure className="ecosystem-photo"><Image src="/images/mcm/cazaofertas-community.png" alt="Persona adulta consultando un teléfono con la pantalla fuera de foco." width={1835} height={857} sizes="(max-width: 680px) calc(100vw - 64px), 45vw"/></figure><p className="kicker">INICIATIVA DEL ECOSISTEMA MCM / ALIANZA CAZAOFERTAS</p><h3>Una comunidad digital que conecta a sus integrantes con ofertas, promociones y oportunidades relevantes a través de WhatsApp, Instagram y Facebook.</h3><p>Actualmente, más de 10,000 usuarios forman parte de Alianza CazaOfertas en WhatsApp.</p><div className="inline-links"><a href="[URL_CAZAOFERTAS_POR_CONFIRMAR]">Conoce la comunidad <ArrowRight size={16}/></a><a href="[URL_WHATSAPP_POR_CONFIRMAR]">Únete por WhatsApp <ArrowRight size={16}/></a></div></article><article className="ecosystem-card dark-card"><Handshake className="section-icon" size={20} strokeWidth={1.75} aria-hidden="true"/><figure className="ecosystem-photo"><Image src="/images/mcm/agents-collaboration.png" alt="Dos adultos en conversación de orientación y colaboración." width={1897} height={829} sizes="(max-width: 680px) calc(100vw - 64px), 45vw"/></figure><p className="kicker">INICIATIVA DEL ECOSISTEMA MCM / ALIANZA DE AGENTES</p><h3>Una red de colaboración flexible enfocada en la captación, orientación y conversión de usuarios.</h3><p>Las personas interesadas pueden aprovechar su tiempo libre para desarrollar actividades de promoción y captación, con acceso a acompañamiento, materiales y estrategias proporcionadas por nuestro equipo.</p><a href="[URL_ALIANZA_AGENTES_POR_CONFIRMAR]" className="card-link">Quiero ser agente <ArrowRight size={16}/></a><small><CircleAlert size={16} strokeWidth={1.75} aria-hidden="true"/>La participación, los resultados y cualquier ingreso dependen del desempeño individual y de las condiciones vigentes; no se garantizan ingresos, empleo ni resultados.</small></article></div></section>
+      <section className="section vision" id="vision"><div className="shell"><p className="section-index">04 / VISIÓN</p><h2>Construimos hoy las conexiones que transformarán el mañana</h2><div className="impact-grid"><article><MessageCircle size={20} strokeWidth={1.75} aria-hidden="true"/><span>IMPACTO ACTUAL</span><strong>+10k</strong><p>Más de 10,000 usuarios en Alianza CazaOfertas por WhatsApp.</p></article><article><Flag size={20} strokeWidth={1.75} aria-hidden="true"/><span>META 2030</span><strong>+40M</strong><p>Contribuir a que nuestros socios comerciales conecten con más de 40 millones de usuarios.</p></article><article><Flag size={20} strokeWidth={1.75} aria-hidden="true"/><span>META 2035</span><strong>+100M</strong><p>Contribuir a que nuestros socios comerciales conecten con más de 100 millones de usuarios.</p></article></div><p className="notice"><Info size={16} strokeWidth={1.75} aria-hidden="true"/>Estas cifras son metas de largo plazo; no representan resultados actuales ni constituyen una garantía de resultados.</p></div></section>
+      <section className="section shell values"><div className="section-head"><p className="section-index">05 / VALORES</p><h2>Cómo trabajamos</h2></div><div className="values-grid">{values.map(([title, copy], index) => { const Icon = valueIcons[index]; return <article key={title}><Icon className="section-icon" size={24} strokeWidth={1.75} aria-hidden="true"/><span>0{index + 1}</span><h3>{title}</h3><p>{copy}</p></article>; })}</div></section>
+      <section className="section allies" id="aliados"><div className="shell ally-layout"><div><p className="section-index">06 / ALIADOS</p><h2>Crezcamos juntos</h2><p>Colaboramos con marcas, empresas, agentes, influencers y creadores de contenido interesados en conectar con nuevas audiencias y formar parte de comunidades digitales en crecimiento.</p></div><div className="ally-options">{["Soy una marca o empresa.", "Quiero ser agente.", "Soy influencer o creador.", "Quiero conocer Alianza CazaOfertas."].map((item, index) => { const Icon = allyIcons[index]; return <div key={item}><span><Icon className="section-icon" size={20} strokeWidth={1.75} aria-hidden="true"/>{item}</span><ArrowRight size={18}/></div>; })}<a className="button primary" href="#contacto">Quiero colaborar <ArrowRight size={17}/></a></div></div></section>
+      <section className="section shell contact" id="contacto"><div><p className="section-index">07 / CONTACTO</p><h2>Conectemos y creemos nuevas oportunidades</h2><p>¿Representas a una empresa, quieres colaborar con nosotros o formar parte de nuestro ecosistema? Cuéntanos tu propuesta y nuestro equipo se pondrá en contacto contigo.</p><div className="contact-placeholders" aria-label="Canales de contacto por confirmar"><span><Mail size={20} strokeWidth={1.75} aria-hidden="true"/>[EMAIL_POR_CONFIRMAR]</span><span><Phone size={20} strokeWidth={1.75} aria-hidden="true"/>[WHATSAPP_POR_CONFIRMAR]</span><span><MapPin size={20} strokeWidth={1.75} aria-hidden="true"/>[UBICACION_POR_CONFIRMAR]</span><span><Clock size={20} strokeWidth={1.75} aria-hidden="true"/>[HORARIO_POR_CONFIRMAR]</span></div></div><form onSubmit={disabled}><fieldset disabled><label>Nombre*<input placeholder="Canal en configuración" /></label><label>Empresa (si aplica)<input placeholder="Canal en configuración" /></label><label>Correo electrónico*<input type="email" placeholder="Canal en configuración" /></label><label>Teléfono<input type="tel" placeholder="Canal en configuración" /></label><label>Motivo de contacto*<select defaultValue=""><option value="" disabled>Selecciona una opción</option>{["Servicios de marketing", "Alianza comercial", "Colaboración como influencer", "Alianza de Agentes", "Alianza CazaOfertas", "Otro"].map(item => <option key={item}>{item}</option>)}</select></label><label>Mensaje*<textarea placeholder="Canal en configuración" rows={3}/></label><label className="checkbox"><input type="checkbox" /> He leído y acepto el <a href="[URL_AVISO_PRIVACIDAD_POR_CONFIRMAR]">Aviso de Privacidad</a></label><button type="submit" className="button primary">Enviar <ArrowRight size={17}/></button></fieldset><p className="form-note"><Check size={16}/> Canal de contacto en configuración. Comparte el destino autorizado para activar este formulario.</p></form></section>
     </div>
-  );
+    <footer className="footer"><div className="shell footer-grid"><div><a href="#inicio" className="brand">MCM<span>Business Tech</span></a><p>Marketing digital, generación de tráfico y comunidades que conectan marcas, personas y oportunidades.</p></div><div><p className="footer-title">Nuestros proyectos</p><a href="[URL_CAZAOFERTAS_POR_CONFIRMAR]">Alianza CazaOfertas</a><a href="[URL_ALIANZA_AGENTES_POR_CONFIRMAR]">Alianza de Agentes</a><p>[EMAIL_POR_CONFIRMAR]</p><p>[WHATSAPP_POR_CONFIRMAR]</p><p>[UBICACION_POR_CONFIRMAR]</p><p>[HORARIO_POR_CONFIRMAR]</p></div><div><a href="[URL_AVISO_PRIVACIDAD_POR_CONFIRMAR]">Aviso de Privacidad</a><a href="[URL_TERMINOS_POR_CONFIRMAR]">Términos</a><p>Redes/URLs por confirmar.</p></div></div><div className="shell copyright">© 2026 MCM Business Tech. Todos los derechos reservados.</div></footer>
+  </main>;
 }
