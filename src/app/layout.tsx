@@ -14,6 +14,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
+        <meta name="facebook-domain-verification" content="4sl6k8ogyuj8l9of2oavr0z8h7fm62" />
         <script dangerouslySetInnerHTML={{ __html: "try { document.documentElement.dataset.theme = localStorage.getItem('mcm-theme') === 'dark' ? 'dark' : 'light'; } catch { document.documentElement.dataset.theme = 'light'; }" }} />
       </head>
       <body>{children}</body>
